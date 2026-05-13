@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex AI — L'IA qui transforme les cabinets comptables français</title>
+<meta name="description" content="Le copilote IA dédié aux cabinets comptables 5-20 collaborateurs. Automatisez 60% de la pré-saisie, retenez vos meilleurs collaborateurs, soyez conforme aux deadlines 2026.">
+
+<!-- Open Graph / Social -->
+<meta property="og:title" content="Apex AI — L'IA pour cabinets comptables">
+<meta property="og:description" content="Automatisez 60% de la pré-saisie. Conforme IA Act + facturation électronique 2026.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          'display': ['Sora', 'system-ui', 'sans-serif'],
+          'sans': ['Inter', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          'ink': {
+            900: '#0A0A0B',
+            800: '#16161A',
+            700: '#27272A',
+            600: '#3F3F46',
+            500: '#71717A',
+            400: '#A1A1AA',
+            300: '#D4D4D8',
+            200: '#E4E4E7',
+            100: '#F4F4F5',
+            50: '#FAFAFA',
+          },
+          'accent': {
+            DEFAULT: '#0EA5E9',
+            dark: '#0284C7',
+            light: '#7DD3FC',
+          },
+        },
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .font-display { font-family: 'Sora', system-ui, sans-serif; letter-spacing: -0.02em; }
+
+  /* Grain texture overlay for premium feel */
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/></svg>");
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .accent-gradient {
+    background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glow {
+    box-shadow: 0 0 80px -10px rgba(14, 165, 233, 0.4), 0 0 120px -20px rgba(14, 165, 233, 0.2);
+  }
+
+  .card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(14, 165, 233, 0.3);
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+    opacity: 0;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .blink {
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* Step number badge */
+  .step-number {
+    background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+    box-shadow: 0 0 24px -4px rgba(14, 165, 233, 0.5);
+  }
+
+  /* Connector line for steps */
+  .step-connector {
+    background: linear-gradient(to right, rgba(14, 165, 233, 0.6), rgba(14, 165, 233, 0.1));
+  }
+
+  details[open] summary .chevron { transform: rotate(180deg); }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+
+  /* Floating animation for hero dashboard */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+</style>
+</head>
+<body class="bg-ink-900 text-white relative">
+
+<!-- ============ NAV ============ -->
+<nav class="fixed top-0 inset-x-0 z-50 border-b border-white/5 backdrop-blur-xl bg-ink-900/80">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5 group">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 3L29 27H3L16 3Z" stroke="url(#logo-grad)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M16 12L21 22H11L16 12Z" fill="url(#logo-grad)"/>
+        <defs>
+          <linearGradient id="logo-grad" x1="3" y1="3" x2="29" y2="27" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA5E9"/>
+            <stop offset="1" stop-color="#0284C7"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="font-display font-bold text-lg tracking-tight">Apex AI</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-ink-300">
+      <a href="#process" class="hover:text-white transition">Comment ça marche</a>
+      <a href="#produit" class="hover:text-white transition">Produit</a>
+      <a href="#tarifs" class="hover:text-white transition">Tarifs</a>
+      <a href="#faq" class="hover:text-white transition">FAQ</a>
+    </div>
+    <a href="#audit" class="bg-white text-ink-900 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-ink-100 transition">
+      Audit gratuit
+    </a>
+  </div>
+</nav>
+
+<!-- ============ HERO — Split-screen ============ -->
+<section class="relative pt-28 pb-20 overflow-hidden grain">
+  <div class="absolute inset-0 grid-bg opacity-50"></div>
+  <div class="absolute top-20 -left-32 w-[500px] h-[500px] bg-accent/15 blur-[140px] rounded-full"></div>
+  <div class="absolute top-40 -right-32 w-[500px] h-[500px] bg-accent/10 blur-[140px] rounded-full"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6">
+
+    <!-- Countdown badge -->
+    <div class="flex justify-center mb-10 fade-in">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass text-xs font-medium text-ink-300">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+        </span>
+        <span><span id="countdown" class="font-bold text-white">—</span> avant la facturation électronique obligatoire</span>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+
+      <!-- LEFT: copy + CTA -->
+      <div class="text-center lg:text-left">
+        <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6 fade-in" style="animation-delay: 0.1s">
+          <span class="gradient-text">12 mois pour</span><br>
+          <span class="text-white">former un comptable.</span><br>
+          <span class="text-accent">3 mois pour le perdre.</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-ink-300 leading-relaxed mb-10 max-w-xl lg:max-w-none fade-in mx-auto lg:mx-0" style="animation-delay: 0.2s">
+          Apex AI automatise 60 % de la pré-saisie de votre cabinet. Vos meilleurs collaborateurs arrêtent de partir, votre cabinet est conforme aux deadlines 2026, et vos équipes facturent enfin du conseil.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 items-center justify-center lg:justify-start mb-10 fade-in" style="animation-delay: 0.3s">
+          <a href="#audit" class="group inline-flex items-center gap-2 bg-white text-ink-900 px-6 py-3.5 rounded-xl font-semibold hover:bg-ink-100 transition shadow-2xl">
+            Audit gratuit 30 min
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#process" class="text-ink-300 hover:text-white text-sm px-4 py-3.5 transition">
+            Voir comment ça marche →
+          </a>
+        </div>
+
+        <!-- Trust indicators -->
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-400 justify-center lg:justify-start fade-in" style="animation-delay: 0.4s">
+          <div class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span>Sans changer votre logiciel</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span>Conforme 2026</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span>Données 100% France</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: dashboard preview -->
+      <div class="relative fade-in" style="animation-delay: 0.5s">
+        <div class="relative rounded-2xl border border-white/10 bg-ink-800/80 backdrop-blur-xl overflow-hidden glow float">
+          <!-- Browser chrome -->
+          <div class="flex items-center gap-2 px-4 py-2.5 border-b border-white/5 bg-ink-800">
+            <div class="flex gap-1.5">
+              <div class="w-2.5 h-2.5 rounded-full bg-red-400/60"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-yellow-400/60"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-green-400/60"></div>
+            </div>
+            <div class="ml-3 flex-1 bg-ink-900 rounded-md px-3 py-1 text-xs text-ink-500 text-center max-w-xs mx-auto">
+              app.apexai.fr/dashboard
+            </div>
+          </div>
+
+          <!-- Dashboard content -->
+          <div class="p-5 space-y-3">
+            <!-- Header strip -->
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-ink-500 mb-1">Cabinet Dupont · Lyon</div>
+                <div class="font-display font-bold text-base">Anomalies du jour</div>
+              </div>
+              <div class="px-2.5 py-1 rounded-md bg-accent/15 border border-accent/30 text-accent text-xs font-semibold">
+                12 nouvelles
+              </div>
+            </div>
+
+            <!-- KPI Row -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="rounded-lg border border-white/5 bg-ink-900/50 p-3">
+                <div class="text-[10px] uppercase tracking-wider text-ink-500 mb-1">À valider</div>
+                <div class="font-display text-2xl font-bold">12</div>
+                <div class="text-[10px] text-accent mt-0.5">+3 vs hier</div>
+              </div>
+              <div class="rounded-lg border border-white/5 bg-ink-900/50 p-3">
+                <div class="text-[10px] uppercase tracking-wider text-ink-500 mb-1">Auto-traité</div>
+                <div class="font-display text-2xl font-bold">86<span class="text-base">%</span></div>
+                <div class="text-[10px] text-emerald-400 mt-0.5">↑ 14pts</div>
+              </div>
+              <div class="rounded-lg border border-white/5 bg-ink-900/50 p-3">
+                <div class="text-[10px] uppercase tracking-wider text-ink-500 mb-1">Temps gagné</div>
+                <div class="font-display text-2xl font-bold">23<span class="text-base">h</span></div>
+                <div class="text-[10px] text-ink-500 mt-0.5">cette semaine</div>
+              </div>
+            </div>
+
+            <!-- Anomaly items -->
+            <div class="space-y-1.5">
+              <div class="rounded-lg border border-white/5 bg-ink-900/50 p-3 flex items-center gap-3">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75 blink"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-medium text-white truncate">TVA incohérente · SARL Martin</div>
+                  <div class="text-[10px] text-ink-500">Déclaration mai vs livre comptable</div>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-red-500/15 text-red-300">Critique</span>
+              </div>
+              <div class="rounded-lg border border-white/5 bg-ink-900/50 p-3 flex items-center gap-3">
+                <span class="flex h-2.5 w-2.5 rounded-full bg-amber-500"></span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-medium text-white truncate">Fournisseur en double · Boulangerie Petit</div>
+                  <div class="text-[10px] text-ink-500">2 fiches identiques détectées</div>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Moyen</span>
+              </div>
+              <div class="rounded-lg border border-white/5 bg-ink-900/50 p-3 flex items-center gap-3">
+                <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-medium text-white truncate">Facture manquante · Restaurant Le Sud</div>
+                  <div class="text-[10px] text-ink-500">Retard de 18 jours · relance auto envoyée</div>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Traité</span>
+              </div>
+            </div>
+
+            <!-- AI suggestion -->
+            <div class="rounded-lg border border-accent/30 bg-accent/5 p-3 flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <div class="text-xs text-ink-200 leading-relaxed">
+                <span class="font-semibold text-white">Suggestion IA :</span> Le client SARL Martin présente 3 anomalies récurrentes. Une mission de mise au carré à 1 200 € est facturable.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating badge -->
+        <div class="hidden lg:flex absolute -top-4 -right-4 px-3 py-2 rounded-xl glass items-center gap-2 text-xs font-medium">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span>Mis à jour en temps réel</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM STATS ============ -->
+<section class="py-24 px-6 border-t border-white/5">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-4">Le constat brutal</div>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-4 max-w-3xl mx-auto leading-tight">
+        Votre cabinet perd 92 à 182 k€/an<br>à cause du turnover.
+      </h2>
+      <p class="text-ink-400 text-lg max-w-2xl mx-auto">
+        Et la cause #1 n'est pas le salaire. C'est la saisie qui démotive vos collaborateurs.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card-hover relative p-8 rounded-2xl border border-white/10 bg-ink-800/50">
+        <div class="font-display text-6xl font-bold text-white mb-3">25<span class="text-accent text-4xl">%</span></div>
+        <div class="text-xs uppercase tracking-wider text-accent mb-3 font-semibold">Turnover annuel</div>
+        <p class="text-ink-300 leading-relaxed">Dans la profession comptable, contre 15 % en moyenne nationale. Soit 2× la moyenne française.</p>
+      </div>
+      <div class="card-hover relative p-8 rounded-2xl border border-white/10 bg-ink-800/50">
+        <div class="font-display text-6xl font-bold text-white mb-3">60<span class="text-accent text-4xl">%</span></div>
+        <div class="text-xs uppercase tracking-wider text-accent mb-3 font-semibold">Temps en saisie</div>
+        <p class="text-ink-300 leading-relaxed">Du temps de vos collaborateurs passé en pré-saisie pure. Le travail qu'ils détestent, qui les fait partir.</p>
+      </div>
+      <div class="card-hover relative p-8 rounded-2xl border border-white/10 bg-ink-800/50">
+        <div class="font-display text-6xl font-bold text-white mb-3">10k<span class="text-accent text-4xl">+</span></div>
+        <div class="text-xs uppercase tracking-wider text-accent mb-3 font-semibold">Postes vacants</div>
+        <p class="text-ink-300 leading-relaxed">En France fin 2023. Profession officiellement classée en tension. Recruter prend désormais 6 à 12 mois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMENT ÇA MARCHE — Nouvelle section ============ -->
+<section id="process" class="py-24 px-6 border-t border-white/5 relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-30"></div>
+  <div class="relative max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-4">Comment ça marche</div>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">De l'audit à l'autonomie en 6 semaines.</h2>
+      <p class="text-ink-400 text-lg max-w-2xl mx-auto">Un process structuré, sans surprise, sans bouleversement de vos équipes.</p>
+    </div>
+
+    <!-- Steps grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Step 1 -->
+      <div class="card-hover relative p-7 rounded-2xl border border-white/10 bg-ink-800/50">
+        <div class="step-number w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-lg mb-5">01</div>
+        <div class="text-xs uppercase tracking-wider text-accent font-semibold mb-2">Semaine 0</div>
+        <h3 class="font-display font-bold text-xl mb-3">Audit gratuit</h3>
+        <p class="text-ink-400 text-sm leading-relaxed">30 minutes en visio pour cartographier votre stack actuelle, vos volumes et votre point de douleur #1. Rapport PDF personnalisé sous 48 h.</p>
+        <!-- Mini visual indicator -->
+        <div class="mt-5 flex items-center gap-2 text-xs text-ink-500">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>30 min · Gratuit</span>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card-hover relative p-7 rounded-2xl border border-white/10 bg-ink-800/50">
+        <div class="step-number w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-lg mb-5">02</div>
+        <div class="text-xs uppercase tracking-wider text-accent font-semibold mb-2">Semaines 1-2</div>
+        <h3 class="font-display font-bold text-xl mb-3">Setup & connecteurs</h3>
+        <p class="text-ink-400 text-sm leading-relaxed">Branchement à votre logiciel (Sage, Cegid, Pennylane, EBP, Quadra). Formation équipe 4 h. Charte IA Act paramétrée. Aucune migration de données.</p>
+        <div class="mt-5 flex items-center gap-2 text-xs text-ink-500">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>4 h de votre équipe</span>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card-hover relative p-7 rounded-2xl border border-white/10 bg-ink-800/50">
+        <div class="step-number w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-lg mb-5">03</div>
+        <div class="text-xs uppercase tracking-wider text-accent font-semibold mb-2">Semaines 3-4</div>
+        <h3 class="font-display font-bold text-xl mb-3">Montée en charge</h3>
+        <p class="text-ink-400 text-sm leading-relaxed">Vos premiers dossiers passent en mode IA. L'équipe valide, l'IA apprend vos méthodologies. Premiers gains de temps mesurables dès la semaine 3.</p>
+        <div class="mt-5 flex items-center gap-2 text-xs text-ink-500">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          <span>Premiers gains semaine 3</span>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="card-hover relative p-7 rounded-2xl border border-white/10 bg-ink-800/50">
+        <div class="step-number w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-lg mb-5">04</div>
+        <div class="text-xs uppercase tracking-wider text-accent font-semibold mb-2">Semaines 5-6</div>
+        <h3 class="font-display font-bold text-xl mb-3">Autonomie complète</h3>
+        <p class="text-ink-400 text-sm leading-relaxed">Bascule totale. L'équipe est autonome, l'IA traite 60-80 % de la pré-saisie. Vous facturez le temps gagné en mission de conseil aux dirigeants.</p>
+        <div class="mt-5 flex items-center gap-2 text-xs text-ink-500">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <span>8 h/sem économisées</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="mt-12 text-center">
+      <p class="text-sm text-ink-500">
+        Vous gardez le contrôle à chaque étape. Sortie possible à 6 mois sans frais.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTE DU FONDATEUR — Remplace le faux témoignage ============ -->
+<section class="py-20 px-6 border-t border-white/5">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-4 text-center">Note du fondateur</div>
+    <h2 class="font-display text-3xl md:text-4xl font-bold mb-8 text-center leading-tight">
+      Pourquoi je construis Apex AI.
+    </h2>
+
+    <div class="rounded-2xl border border-white/10 bg-gradient-to-br from-ink-800 to-ink-900 p-8 md:p-10 relative">
+      <div class="flex items-start gap-5 mb-6">
+        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-accent to-accent-dark flex items-center justify-center text-xl font-bold shrink-0">R</div>
+        <div>
+          <div class="font-display font-bold text-white text-lg">Richard Maharante</div>
+          <div class="text-ink-400 text-sm">Fondateur d'Apex AI · Ingénieur IA</div>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-ink-300 leading-relaxed">
+        <p>
+          J'ai passé des centaines d'heures avec des dirigeants de cabinets comptables. Le constat est partout le même : <span class="text-white font-medium">vos meilleurs collaborateurs partent parce qu'ils saisissent toute la journée</span>, et vous ne pouvez pas leur en vouloir.
+        </p>
+        <p>
+          Pendant ce temps, vos clients TPE/PME vont se faire happer par Pennylane, Indy ou Dougs — pas parce qu'ils sont moins chers, mais parce qu'ils proposent une expérience digitale moderne. Et la deadline facturation électronique de septembre 2026 va accélérer la migration.
+        </p>
+        <p>
+          <span class="text-white font-medium">Apex AI ne remplace pas votre logiciel comptable.</span> Je l'ai conçu pour s'installer par-dessus, comme un copilote, en respectant vos méthodologies. L'objectif est simple : vous redonner du temps pour faire ce que vous savez faire de mieux — du conseil à forte valeur.
+        </p>
+        <p class="text-ink-400 text-sm pt-4 border-t border-white/5">
+          Si vous voulez en discuter, l'audit de 30 minutes est gratuit et sans engagement. Vous repartez avec un diagnostic, que vous décidiez de travailler avec moi ou non.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEADLINES ============ -->
+<section id="conformite" class="py-24 px-6 border-t border-white/5 relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-30"></div>
+  <div class="relative max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-4">L'urgence 2026</div>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">3 deadlines, des sanctions, peu de temps.</h2>
+      <p class="text-ink-400 text-lg max-w-2xl mx-auto">
+        Trois échéances obligatoires arrivent en même temps. Chacune avec une amende.
+      </p>
+    </div>
+
+    <div class="space-y-3 max-w-4xl mx-auto">
+      <div class="card-hover group p-6 rounded-xl border border-white/10 bg-ink-800/50 flex items-start gap-6">
+        <div class="shrink-0 w-24 text-center">
+          <div class="font-display text-xl font-bold text-white">2 août</div>
+          <div class="text-xs text-ink-400">2026</div>
+        </div>
+        <div class="w-px self-stretch bg-white/10"></div>
+        <div class="flex-1">
+          <div class="flex items-start justify-between gap-4 mb-2">
+            <h3 class="font-display font-bold text-lg">IA Act — Obligation de formation</h3>
+            <span class="shrink-0 text-xs px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/20">Réglementation EU</span>
+          </div>
+          <p class="text-ink-400 leading-relaxed">Tout collaborateur utilisant une IA doit être formé. Sans charte ni log d'utilisation, vous êtes hors-clous.</p>
+        </div>
+      </div>
+
+      <div class="card-hover group p-6 rounded-xl border border-white/10 bg-ink-800/50 flex items-start gap-6">
+        <div class="shrink-0 w-24 text-center">
+          <div class="font-display text-xl font-bold text-white">1 sept.</div>
+          <div class="text-xs text-ink-400">2026</div>
+        </div>
+        <div class="w-px self-stretch bg-white/10"></div>
+        <div class="flex-1">
+          <div class="flex items-start justify-between gap-4 mb-2">
+            <h3 class="font-display font-bold text-lg">Facturation électronique — Réception obligatoire</h3>
+            <span class="shrink-0 text-xs px-2.5 py-1 rounded-full bg-red-400/10 text-red-300 border border-red-400/20">Sanctions</span>
+          </div>
+          <p class="text-ink-400 leading-relaxed">
+            <span class="text-white font-medium">500 €</span> absence de PA puis <span class="text-white font-medium">1 000 €/trimestre</span>.
+            <span class="text-white font-medium">15 €</span> par facture non électronique.
+            <span class="text-white font-medium">250 €</span> par manquement e-reporting.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-hover group p-6 rounded-xl border border-white/10 bg-ink-800/50 flex items-start gap-6">
+        <div class="shrink-0 w-24 text-center">
+          <div class="font-display text-xl font-bold text-white">1 sept.</div>
+          <div class="text-xs text-ink-400">2027</div>
+        </div>
+        <div class="w-px self-stretch bg-white/10"></div>
+        <div class="flex-1">
+          <div class="flex items-start justify-between gap-4 mb-2">
+            <h3 class="font-display font-bold text-lg">Émission obligatoire — Vos 200+ clients</h3>
+            <span class="shrink-0 text-xs px-2.5 py-1 rounded-full bg-accent/10 text-accent border border-accent/20">Opportunité</span>
+          </div>
+          <p class="text-ink-400 leading-relaxed">Chacun de vos clients TPE/PME devra émettre en électronique. Devinez à qui ils demanderont de l'aide ?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT / 3 FEATURES ============ -->
+<section id="produit" class="py-24 px-6 border-t border-white/5">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-4">La solution</div>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Un copilote IA, trois fonctions critiques.</h2>
+      <p class="text-ink-400 text-lg max-w-2xl mx-auto">
+        Installé par-dessus votre logiciel actuel — Sage, Cegid, Pennylane, EBP, Quadra. Aucune migration.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <!-- Feature 1 -->
+      <div class="card-hover p-8 rounded-2xl border border-white/10 bg-ink-800/50 relative overflow-hidden">
+        <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-3">Détection d'anomalies</h3>
+        <p class="text-ink-400 leading-relaxed mb-6">L'IA scanne vos 200+ dossiers chaque nuit et remonte chaque matin un dashboard : TVA incohérentes, fournisseurs en double, factures manquantes, retards atypiques.</p>
+        <div class="inline-flex items-center gap-2 text-sm font-medium text-accent">
+          10 anomalies prioritaires
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="card-hover p-8 rounded-2xl border border-white/10 bg-ink-800/50 relative overflow-hidden">
+        <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-3">Livrables haute valeur</h3>
+        <p class="text-ink-400 leading-relaxed mb-6">Commentaires de bilan narratifs, tableaux de bord mensuels par dirigeant, alertes trésorerie, rapports d'écart. Générés automatiquement à partir de vos données comptables.</p>
+        <div class="inline-flex items-center gap-2 text-sm font-medium text-accent">
+          6h → 1h de senior
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="card-hover p-8 rounded-2xl border border-white/10 bg-ink-800/50 relative overflow-hidden">
+        <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-3">Pack conformité 2026</h3>
+        <p class="text-ink-400 leading-relaxed mb-6">Charte IA Act prête à signer (template CNOEC), log automatique d'utilisation, module formation Qualiopi finançable OPCO, suivi e-invoicing client par client.</p>
+        <div class="inline-flex items-center gap-2 text-sm font-medium text-accent">
+          Finançable OPCO
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Integrations strip -->
+    <div class="mt-16 pt-12 border-t border-white/5">
+      <p class="text-center text-sm text-ink-500 uppercase tracking-wider mb-8">S'intègre nativement avec</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-ink-300 font-display font-semibold">
+        <span>Sage</span>
+        <span class="text-ink-600">·</span>
+        <span>Cegid</span>
+        <span class="text-ink-600">·</span>
+        <span>Pennylane</span>
+        <span class="text-ink-600">·</span>
+        <span>EBP</span>
+        <span class="text-ink-600">·</span>
+        <span>Quadra</span>
+        <span class="text-ink-600">·</span>
+        <span>ACD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUARANTEES ============ -->
+<section class="py-24 px-6 border-t border-white/5">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-4">Le risque est sur moi</div>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">3 garanties écrites au contrat.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card-hover p-8 rounded-2xl border border-white/10 bg-gradient-to-br from-ink-800 to-ink-900">
+        <div class="text-xs uppercase tracking-wider text-accent font-semibold mb-3">Garantie 01</div>
+        <h3 class="font-display font-bold text-xl mb-3">Gain de temps</h3>
+        <p class="text-ink-400 leading-relaxed">Si après 90 jours votre équipe ne gagne pas <span class="text-white font-semibold">8h/semaine en moyenne</span>, remboursement intégral du setup.</p>
+      </div>
+      <div class="card-hover p-8 rounded-2xl border border-white/10 bg-gradient-to-br from-ink-800 to-ink-900">
+        <div class="text-xs uppercase tracking-wider text-accent font-semibold mb-3">Garantie 02</div>
+        <h3 class="font-display font-bold text-xl mb-3">Conformité 2026</h3>
+        <p class="text-ink-400 leading-relaxed">Votre cabinet est prêt pour septembre 2026 et l'IA Act, ou remboursement de <span class="text-white font-semibold">50 % du retainer</span> du semestre.</p>
+      </div>
+      <div class="card-hover p-8 rounded-2xl border border-white/10 bg-gradient-to-br from-ink-800 to-ink-900">
+        <div class="text-xs uppercase tracking-wider text-accent font-semibold mb-3">Garantie 03</div>
+        <h3 class="font-display font-bold text-xl mb-3">Sortie anticipée</h3>
+        <p class="text-ink-400 leading-relaxed">Sortie possible à <span class="text-white font-semibold">6 mois sans frais</span> (au lieu de 12). Vous ne vous engagez que sur ce qui marche.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="tarifs" class="py-24 px-6 border-t border-white/5 relative overflow-hidden">
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-accent/10 blur-[120px] rounded-full"></div>
+  <div class="relative max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+      <div class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-4">Offre pilote</div>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Setup -50 % pour les 3 premiers cabinets par région.</h2>
+      <p class="text-ink-400 text-lg max-w-xl mx-auto">Une fenêtre courte pour entrer dans le programme à tarif réduit.</p>
+    </div>
+
+    <div class="relative rounded-3xl border border-white/10 bg-ink-800/50 backdrop-blur p-10 md:p-12 overflow-hidden">
+      <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold border border-accent/20">
+        3 places restantes
+      </div>
+
+      <div class="font-display text-xl font-bold mb-2">Pack 90 jours Cabinet Digital 2026</div>
+      <p class="text-ink-400 text-sm mb-8">Engagement 12 mois · Sortie à 6 mois sans frais</p>
+
+      <div class="grid md:grid-cols-2 gap-8 mb-10">
+        <div>
+          <div class="text-xs uppercase tracking-wider text-ink-500 mb-2">Setup one-shot</div>
+          <div class="flex items-baseline gap-3 mb-1">
+            <span class="font-display text-5xl font-bold">1 750 €</span>
+            <span class="line-through text-ink-500 text-lg">3 500 €</span>
+          </div>
+          <p class="text-ink-400 text-sm">Paramétrage connecteurs, formation équipe 4h, charte IA Act, suivi e-invoicing.</p>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-wider text-ink-500 mb-2">Retainer mensuel</div>
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="font-display text-5xl font-bold">1 200 €</span>
+            <span class="text-ink-400 text-base">/mois HT</span>
+          </div>
+          <p class="text-ink-400 text-sm">Monitoring, optimisation, support prioritaire, mises à jour conformité.</p>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 mb-10 pt-6 border-t border-white/5">
+        <div class="flex items-center gap-3 text-ink-300">
+          <svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          <span>Connecteurs Sage, Cegid, Pennylane, EBP, Quadra inclus</span>
+        </div>
+        <div class="flex items-center gap-3 text-ink-300">
+          <svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          <span>Charte IA Act prête à signer + log d'usage automatique</span>
+        </div>
+        <div class="flex items-center gap-3 text-ink-300">
+          <svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          <span>Module formation Qualiopi (finançable OPCO 100 %)</span>
+        </div>
+        <div class="flex items-center gap-3 text-ink-300">
+          <svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          <span>Hébergement 100 % France (OVH/Scaleway)</span>
+        </div>
+        <div class="flex items-center gap-3 text-ink-300">
+          <svg class="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          <span>3 garanties écrites au contrat</span>
+        </div>
+      </div>
+
+      <a href="#audit" class="block w-full text-center bg-white text-ink-900 px-6 py-4 rounded-xl font-semibold hover:bg-ink-100 transition">
+        Vérifier l'éligibilité de mon cabinet →
+      </a>
+      <p class="text-center text-xs text-ink-500 mt-4">Audit gratuit 30 min · Rapport PDF sous 48h · Sans engagement</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUDIT CTA ============ -->
+<section id="audit" class="py-24 px-6 border-t border-white/5">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <div class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-4">Première étape</div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mb-6 leading-tight">Audit gratuit<br>de 30 minutes.</h2>
+        <p class="text-ink-300 text-lg leading-relaxed mb-8">
+          On regarde ensemble votre stack actuelle, vos volumes, et je vous envoie sous 48 h un rapport PDF personnalisé avec votre diagnostic et le ROI estimé sur 12 mois.
+        </p>
+
+        <div class="space-y-4 text-sm">
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5">
+              <span class="text-accent font-bold text-xs">1</span>
+            </div>
+            <div>
+              <div class="font-semibold text-white mb-0.5">Audit de votre stack</div>
+              <div class="text-ink-400">Logiciels actuels, niveau d'intégration, volumes de saisie</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5">
+              <span class="text-accent font-bold text-xs">2</span>
+            </div>
+            <div>
+              <div class="font-semibold text-white mb-0.5">Diagnostic personnalisé</div>
+              <div class="text-ink-400">Point de douleur #1 et maturité conformité IA Act / RGPD</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5">
+              <span class="text-accent font-bold text-xs">3</span>
+            </div>
+            <div>
+              <div class="font-semibold text-white mb-0.5">Rapport PDF sous 48 h</div>
+              <div class="text-ink-400">5 recommandations priorisées, ROI 12 mois, checklist 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-ink-800/50 p-8 backdrop-blur">
+        <div class="text-center mb-8">
+          <div class="font-display text-2xl font-bold mb-2">Choisir un créneau</div>
+          <p class="text-ink-400 text-sm">30 minutes en visio · Sans engagement</p>
+        </div>
+
+        <a href="https://calendly.com/apexai/audit-cabinet-30min" target="_blank" class="block w-full bg-accent text-white text-center px-6 py-4 rounded-xl font-semibold hover:bg-accent-dark transition mb-4">
+          Ouvrir mon Calendly →
+        </a>
+
+        <div class="text-xs text-ink-500 text-center pb-6 border-b border-white/5 mb-6">
+          ou écrivez-moi directement
+        </div>
+
+        <a href="mailto:richard@apexai.fr" class="block w-full text-center text-ink-300 hover:text-white transition text-sm">
+          richard@apexai.fr
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-24 px-6 border-t border-white/5">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-4">FAQ</div>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Les questions qu'on me pose le plus.</h2>
+    </div>
+
+    <div class="space-y-3">
+      <details class="group rounded-xl border border-white/10 bg-ink-800/30 overflow-hidden">
+        <summary class="cursor-pointer p-6 flex items-center justify-between gap-4 hover:bg-ink-800/50 transition">
+          <span class="font-display font-semibold text-lg">Faut-il changer de logiciel comptable ?</span>
+          <svg class="chevron w-5 h-5 text-ink-400 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-6 pb-6 text-ink-300 leading-relaxed">Non. Apex AI s'installe par-dessus votre logiciel actuel (Sage, Cegid, Pennylane, EBP, Quadra et autres). Les connecteurs sont déjà développés. Aucune migration, aucune perte de données.</div>
+      </details>
+
+      <details class="group rounded-xl border border-white/10 bg-ink-800/30 overflow-hidden">
+        <summary class="cursor-pointer p-6 flex items-center justify-between gap-4 hover:bg-ink-800/50 transition">
+          <span class="font-display font-semibold text-lg">Mes données restent où ?</span>
+          <svg class="chevron w-5 h-5 text-ink-400 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-6 pb-6 text-ink-300 leading-relaxed">100 % en France. Hébergement OVH ou Scaleway, conformité RGPD totale, chiffrement bout en bout. Pour les analyses IA, j'utilise Mistral (français) en priorité, Claude (Anthropic) en backup pour les analyses complexes. Charte de confidentialité fournie avec le contrat.</div>
+      </details>
+
+      <details class="group rounded-xl border border-white/10 bg-ink-800/30 overflow-hidden">
+        <summary class="cursor-pointer p-6 flex items-center justify-between gap-4 hover:bg-ink-800/50 transition">
+          <span class="font-display font-semibold text-lg">Combien de temps pour être opérationnel ?</span>
+          <svg class="chevron w-5 h-5 text-ink-400 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-6 pb-6 text-ink-300 leading-relaxed">6 semaines en moyenne. Semaines 1-2 : paramétrage des connecteurs et formation équipe (4h). Semaines 3-4 : montée en charge progressive. Semaines 5-6 : optimisation et bascule complète. Premiers gains visibles dès la semaine 3.</div>
+      </details>
+
+      <details class="group rounded-xl border border-white/10 bg-ink-800/30 overflow-hidden">
+        <summary class="cursor-pointer p-6 flex items-center justify-between gap-4 hover:bg-ink-800/50 transition">
+          <span class="font-display font-semibold text-lg">Le volet formation IA Act est vraiment finançable OPCO ?</span>
+          <svg class="chevron w-5 h-5 text-ink-400 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-6 pb-6 text-ink-300 leading-relaxed">Oui, via FAFIEC ou votre OPCO de référence. Le module formation est certifié Qualiopi (via partenaire), durée 7h, finançable jusqu'à 100 % selon votre solde. En pratique, formation et conformité IA Act gratuites pour votre cabinet.</div>
+      </details>
+
+      <details class="group rounded-xl border border-white/10 bg-ink-800/30 overflow-hidden">
+        <summary class="cursor-pointer p-6 flex items-center justify-between gap-4 hover:bg-ink-800/50 transition">
+          <span class="font-display font-semibold text-lg">Et si je ne suis pas convaincu après 90 jours ?</span>
+          <svg class="chevron w-5 h-5 text-ink-400 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-6 pb-6 text-ink-300 leading-relaxed">3 garanties écrites : remboursement intégral du setup si gain inférieur à 8 h/semaine, remboursement 50 % du retainer si conformité 2026 non atteinte, sortie possible à 6 mois sans frais.</div>
+      </details>
+
+      <details class="group rounded-xl border border-white/10 bg-ink-800/30 overflow-hidden">
+        <summary class="cursor-pointer p-6 flex items-center justify-between gap-4 hover:bg-ink-800/50 transition">
+          <span class="font-display font-semibold text-lg">Pourquoi pas Pennylane ou Chaintrust ?</span>
+          <svg class="chevron w-5 h-5 text-ink-400 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-6 pb-6 text-ink-300 leading-relaxed">Pennylane et Chaintrust sont d'excellents logiciels comptables — si vous voulez migrer toute votre stack. Apex AI est différent : un layer d'intelligence par-dessus vos outils actuels. Vous ne migrez rien, vous ajoutez. Et nous couvrons IA Act + e-invoicing en plus.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="py-32 px-6 border-t border-white/5 relative overflow-hidden grain">
+  <div class="absolute inset-0 grid-bg opacity-30"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-accent/15 blur-[140px] rounded-full"></div>
+  <div class="relative max-w-3xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-medium text-ink-300 mb-8">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+      </span>
+      <span id="countdown-final">—</span>
+    </div>
+    <h2 class="font-display text-5xl md:text-6xl font-bold mb-6 leading-tight">Le temps presse.<br>Pas votre cabinet.</h2>
+    <p class="text-ink-300 text-lg mb-10 max-w-xl mx-auto">
+      Les cabinets qui agissent maintenant verrouillent leur place pilote à -50 %. Les autres paieront le prix fort en septembre.
+    </p>
+    <a href="#audit" class="inline-flex items-center gap-2 bg-white text-ink-900 px-8 py-4 rounded-xl font-semibold hover:bg-ink-100 transition shadow-2xl">
+      Réserver mon audit gratuit
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-white/5 py-12 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
+      <div class="flex items-center gap-2.5">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 3L29 27H3L16 3Z" stroke="url(#logo-grad-footer)" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M16 12L21 22H11L16 12Z" fill="url(#logo-grad-footer)"/>
+          <defs>
+            <linearGradient id="logo-grad-footer" x1="3" y1="3" x2="29" y2="27" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0EA5E9"/>
+              <stop offset="1" stop-color="#0284C7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="font-display font-bold text-white">Apex AI</span>
+        <span class="text-ink-500 text-sm">— L'IA des cabinets comptables français</span>
+      </div>
+      <div class="flex items-center gap-6 text-sm text-ink-400">
+        <a href="#process" class="hover:text-white transition">Process</a>
+        <a href="#produit" class="hover:text-white transition">Produit</a>
+        <a href="#tarifs" class="hover:text-white transition">Tarifs</a>
+        <a href="mailto:richard@apexai.fr" class="hover:text-white transition">Contact</a>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm text-ink-500">
+      <div>© 2026 Apex AI · Tous droits réservés</div>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-ink-300 transition">Mentions légales</a>
+        <a href="#" class="hover:text-ink-300 transition">Confidentialité</a>
+        <a href="#" class="hover:text-ink-300 transition">RGPD</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ COUNTDOWN SCRIPT ============ -->
+<script>
+  function updateCountdown() {
+    const deadline = new Date('2026-09-01T00:00:00+02:00');
+    const now = new Date();
+    const diff = deadline - now;
+    const days = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+    const labelTop = days + ' jour' + (days > 1 ? 's' : '');
+    const labelBottom = days + ' jour' + (days > 1 ? 's' : '') + ' avant le 1er septembre 2026';
+
+    const elTop = document.getElementById('countdown');
+    const elBot = document.getElementById('countdown-final');
+    if (elTop) elTop.textContent = labelTop;
+    if (elBot) elBot.textContent = labelBottom;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+</script>
+
+</body>
+</html>
